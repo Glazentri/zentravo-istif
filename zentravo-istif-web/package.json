@@ -1,0 +1,16 @@
+{
+  "name": "zentravo-istif-web",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-container-studio.mjs",
+    "test": "node qa/container-studio-checks.mjs && node qa/container-optimiser-regressions.mjs && node qa/container-light-window-stacking.mjs && node qa/container-label-checks.mjs && node public/container-studio/vendor/istif/tests/motor.test.mjs"
+  },
+  "dependencies": {
+    "three": "0.186.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.0"
+  }
+}

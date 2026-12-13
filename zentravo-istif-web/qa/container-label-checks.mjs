@@ -1,0 +1,15 @@
+import assert from 'node:assert/strict';
+import {cargoLabelHTML,cargoTopLabelSVG,resolveLabelBrand} from '../public/container-studio/labels.js';
+import {newItem,blankPlan,assertPlan,validateLabelBranding} from '../public/container-studio/core.js';
+const i=newItem({label:'W01 <script>alert(1)</script>',category:'Windows',packaging:'Timber crate',weight:null,stackable:true,maxTopLoad:null,notes:'Lift <carefully>',contents:[{label:'W02 & W03'}]});
+const html=cargoLabelHTML(i,{ref:'House <A>',container:'UNPLACED · NOT LOADED',index:3,total:8});
+assert.ok(html.includes('ZENTRAVO'));assert.ok(!html.includes('<script>'));assert.ok(html.includes('&lt;script&gt;'));assert.ok(html.includes('TO BE CONFIRMED'));assert.ok(html.includes('DO NOT STACK ON TOP'));assert.ok(!html.includes('MAX TOP LOAD null'));assert.ok(html.includes('3 / 8'));assert.ok(html.includes('W02 &amp; W03'));assert.ok(html.includes('UNPLACED · NOT LOADED'));
+const placed=cargoLabelHTML({...i,weight:125,maxTopLoad:200},{container:'Container 2',step:4});assert.ok(placed.includes('Container 2 · 04'));assert.ok(placed.includes('MAX TOP LOAD 200 kg'));assert.ok(placed.includes('125 kg'));
+const svg=cargoTopLabelSVG(i,{z:20,x:20,uzunluk:600,en:1800},'#4ba88b');assert.ok(svg.includes('rotate(-90)'));assert.ok(svg.includes('&lt;script&gt;'));assert.ok(!svg.includes('<script>'));assert.ok(!svg.includes('NaN'));
+const noGrouping=cargoLabelHTML({...i,l:2450,w:1200,h:1950,weight:1234.5,maxTopLoad:2000});assert.ok(noGrouping.includes('2450 × 1200 × 1950'));assert.ok(noGrouping.includes('1234.5 kg'));assert.ok(!noGrouping.includes('1,234'));assert.ok(html.includes('handling-danger'));assert.ok(noGrouping.includes('viewBox="0 0 32 32"'));
+const logo='data:image/png;base64,iVBORw0KGgo=';
+const p=blankPlan();p.labelBranding=[{supplier:'',name:'Default Supplier',logo:''},{supplier:'Glass Co',name:'Glass Co Pty Ltd',logo}];
+const reopened=assertPlan(JSON.parse(JSON.stringify(p)));assert.deepEqual(reopened.labelBranding,p.labelBranding);assert.equal(resolveLabelBrand(reopened,{supplier:'Glass Co'}).name,'Glass Co Pty Ltd');assert.equal(resolveLabelBrand(reopened,{supplier:'Other'}).name,'Default Supplier');
+const custom=cargoLabelHTML({...i,supplier:'Glass Co'},{brand:resolveLabelBrand(reopened,{supplier:'Glass Co'})});assert.ok(custom.includes('Glass Co Pty Ltd'));assert.ok(custom.includes('<img src="data:image/png;base64,'));
+assert.deepEqual(assertPlan({...p,labelBranding:undefined}).labelBranding,[]);assert.throws(()=>validateLabelBranding([{supplier:'A',logo:'data:image/svg+xml;base64,PHN2Zz4='}]));assert.throws(()=>validateLabelBranding([{supplier:'A'},{supplier:'A'}]));assert.throws(()=>validateLabelBranding([{supplier:'A',logo:'https://untrusted.test/logo.png'}]));
+console.log('Cargo label checks passed: escaping, unknown weights, rated handling, crate contents, shipment identity, load step and narrow-package orientation.');

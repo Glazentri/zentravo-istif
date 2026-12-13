@@ -1,0 +1,27 @@
+@font-face {
+  font-family: "DM Sans";
+  src: url("./fonts/dm-sans-latin-variable.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+}
+:root {
+  --glazentri-ui-font: "DM Sans", system-ui, "Segoe UI", "Noto Sans", sans-serif;
+  --glazentri-data-font: var(--glazentri-ui-font);
+  --font-sans: var(--glazentri-ui-font);
+  --font-mono: var(--glazentri-data-font);
+}
+@media screen {
+  html body,
+  html body :where(h1, h2, h3, h4, h5, h6, main, aside, nav, dialog, table, button, label, input, textarea, select, option, summary, span, strong, b, small, td, th, svg text) {
+    font-family: var(--glazentri-ui-font) !important;
+  }
+  html body :is(code, pre, kbd, samp, output, input[type=number], input[inputmode=numeric], input[inputmode=decimal],
+    .numeric, .kpi strong, .kpi-value, .stat-value, .size-dimension, .schedule-frame-dimensions,
+    .schedule-input-dimensions, .plan-linked-dimensions, .wall-material-readout, .winlab-envelope-dimensions,
+    .panelhead strong, .opening-specification, .sequence-card .seq, .sequence-tick span, .td-live-summary strong, .td-ref,
+    #step-label, #cargo-count, #project-ref, #plan-active-scale, #plan-overlay [data-plan-label]) {
+    font-family: var(--glazentri-data-font) !important;
+    font-variant-numeric: tabular-nums;
+  }
+}

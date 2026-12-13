@@ -4,13 +4,22 @@
 
 **Browser-based 3D container and truck load planning for glazing and construction**
 
-[Download the standalone planner (ZIP)][web-zip] · [Run locally](#run-locally) · [Container / Truck Optimiser in WinMatch][winmatch-planner]
+[Browse source](zentravo-istif-web/) · [Download the standalone planner (ZIP)][web-zip] · [Run locally](#run-locally) · [Container / Truck Optimiser in WinMatch][winmatch-planner]
 
 </div>
 
 **Zentravo** is a free, browser-based **3D container and truck load planner** for window, door, glazing and construction logistics. [Glazentri][glazentri] adapted [İstif][istif], the open-source load planner by Cuma Ali Dirik, for fabricators, suppliers and transport teams. Plan how upright windows, doors, timber crates and A-frame stillages fit in a container, then reuse those packages for truck deliveries to site.
 
 ---
+
+## Container optimiser update · 13 December 2026
+
+The [planner source](zentravo-istif-web/) and [downloadable ZIP][web-zip] contain the same 56 files.
+
+- [Capacity calculations](zentravo-istif-web/public/container-studio/core.js) deduct the two side gaps, nose gap, roof gap and door reserve. Floor use counts the bottom layer of stacked cargo. The planner now indexes package weights by ID when calculating totals and centre of gravity.
+- [Dashboard and load sheets](zentravo-istif-web/public/container-studio/app.js) show cargo volume against usable cubic metres.
+- [Truck loading](zentravo-istif-web/public/container-studio/truck-delivery.js) skips duplicate deck positions and positions beyond the available space.
+- [Regression checks](zentravo-istif-web/qa/container-studio-checks.mjs) cover clearances, stacked cargo, weight and balance. See the [full test directory](zentravo-istif-web/qa/).
 
 ## At a Glance
 

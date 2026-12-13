@@ -1,0 +1,11 @@
+import fs from 'node:fs/promises';
+import path from 'node:path';
+import {createRequire} from 'node:module';
+const require=createRequire(import.meta.url);
+const esbuild=await import('esbuild');
+const root=path.resolve('public/container-studio');
+const license=await fs.readFile(path.join(root,'vendor/istif/LICENSE'),'utf8');
+const threeLicense=await fs.readFile(path.join(root,'vendor/THREE-LICENSE'),'utf8');
+await esbuild.build({entryPoints:[path.join(root,'worker.js')],bundle:true,format:'iife',minify:true,outfile:path.join(root,'worker.bundle.txt'),banner:{js:'/*! İstif engine adapted for WinMatch.\n'+license+'\n*/'},logLevel:'warning'});
+await esbuild.build({entryPoints:[path.join(root,'app.js')],bundle:true,format:'iife',minify:true,loader:{'.txt':'text'},outfile:path.join(root,'app.bundle.js'),banner:{js:'/*! Includes İstif components.\n'+license+'\nThree.js:\n'+threeLicense+'\n*/'},logLevel:'warning'});
+console.log('Container studio built with local engine worker and 3D components.');
